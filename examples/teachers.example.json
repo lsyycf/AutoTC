@@ -1,0 +1,28 @@
+{
+  "teachers": [
+    {
+      "id": "example-ada",
+      "name": "Ada Example",
+      "institution": "Example University",
+      "department": "School of Computing",
+      "title": "Associate Professor",
+      "homepage": "https://faculty.example.edu/ada",
+      "email": "ada@example.edu",
+      "research_summary": "Reliable machine learning and data-centric AI.",
+      "source_url": "https://faculty.example.edu/directory",
+      "mock_score": 4
+    },
+    {
+      "id": "example-lin",
+      "name": "Lin Example",
+      "institution": "Example University",
+      "department": "Robotics Institute",
+      "title": "Professor",
+      "homepage": "https://faculty.example.edu/lin",
+      "email": "",
+      "research_summary": "",
+      "source_url": "https://faculty.example.edu/directory",
+      "mock_score": 0
+    }
+  ]
+}

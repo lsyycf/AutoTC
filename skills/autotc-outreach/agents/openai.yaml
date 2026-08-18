@@ -1,0 +1,7 @@
+interface:
+  display_name: "AutoTC Outreach"
+  short_description: "Research outreach workflow with review gates"
+  icon_small: "./assets/autotc-mark.svg"
+  icon_large: "./assets/autotc-mark.svg"
+  brand_color: "#0E7490"
+  default_prompt: "Use $autotc-outreach to build and run a reviewed outreach project from faculty webpages."

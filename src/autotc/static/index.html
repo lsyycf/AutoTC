@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AutoTC Outreach</title>
+  <link rel="icon" href="/static/assets/autotc-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand">
+        <img src="/static/assets/autotc-mark.svg" alt="">
+        <div><strong>AutoTC</strong><span>Outreach workspace</span></div>
+      </div>
+      <nav class="steps" aria-label="Workflow">
+        <button class="step active" data-view="sources"><span>01</span>Sources</button>
+        <button class="step" data-view="teachers"><span>02</span>Teachers <b id="nav-teachers">0</b></button>
+        <button class="step" data-view="score"><span>03</span>Fit score</button>
+        <button class="step" data-view="resolve"><span>04</span>Resolve <b id="nav-issues">0</b></button>
+        <button class="step" data-view="drafts"><span>05</span>Drafts <b id="nav-drafts">0</b></button>
+        <button class="step" data-view="send"><span>06</span>Send <b id="nav-queue">0</b></button>
+      </nav>
+      <div class="rail-status">
+        <div><i id="model-dot"></i><span>Model</span><strong id="model-status">Checking</strong></div>
+        <div><i id="smtp-dot"></i><span>SMTP</span><strong id="smtp-status">Checking</strong></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><span class="eyebrow" id="view-number">STEP 01</span><h1 id="view-title">Sources</h1></div>
+        <div class="top-actions"><span class="save-state" id="save-state">Local workspace</span><button class="secondary" id="refresh-button">Refresh</button></div>
+      </header>
+
+      <section class="view active" id="view-sources">
+        <div class="section-heading"><div><h2>Faculty directories</h2><p id="source-count">0 sources</p></div><button id="save-sources">Save sources</button></div>
+        <label class="field-label" for="source-input">Source URLs, one per line</label>
+        <textarea id="source-input" class="source-editor" spellcheck="false" placeholder="https://faculty.example.edu/directory"></textarea>
+        <div class="action-row"><button class="secondary" id="copy-agent-task">Copy agent task</button><span id="copy-status" class="muted"></span></div>
+        <div class="source-list" id="source-list"></div>
+      </section>
+
+      <section class="view" id="view-teachers">
+        <div class="section-heading"><div><h2>Teacher records</h2><p id="teacher-summary">0 imported</p></div><label class="file-button">Import JSON<input id="teacher-file" type="file" accept="application/json,.json"></label></div>
+        <div class="metrics" id="teacher-metrics"></div>
+        <div class="toolbar">
+          <input id="teacher-search" type="search" placeholder="Search name, institution, research">
+          <select id="teacher-filter" aria-label="Status filter">
+            <option value="all">All statuses</option><option value="active">Active</option><option value="needs_info">Needs info</option><option value="shortlisted">Shortlisted</option><option value="filtered">Archived</option><option value="sent">Sent</option>
+          </select>
+          <button class="secondary" id="validate-teachers">Revalidate</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Institution</th><th>Contact</th><th>Score</th><th>Status</th><th></th></tr></thead><tbody id="teacher-rows"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-score">
+        <div class="section-heading"><div><h2>Fit assessment</h2><p>0–5 rubric</p></div><button id="save-text">Save profile</button></div>
+        <div class="split-fields">
+          <div><label class="field-label" for="profile-text">Candidate profile</label><textarea id="profile-text" class="text-editor" placeholder="Research experience, methods, interests, and goals"></textarea><label class="file-button inline">Load profile file<input id="profile-file" type="file" accept=".pdf,.docx,.txt,.md"></label></div>
+          <div><label class="field-label" for="template-text">Outreach template</label><textarea id="template-text" class="text-editor" placeholder="Dear Professor {teacher_name}, ..."></textarea><label class="file-button inline">Load template file<input id="template-file" type="file" accept=".pdf,.docx,.txt,.md"></label></div>
+        </div>
+        <div class="run-band"><div><strong>Assessment run</strong><span id="score-ready">Profile required</span></div><div><button class="secondary" id="score-mock">Local mock</button><button id="score-live">Run live model</button></div></div>
+        <div class="score-legend"><span><i class="score-zero"></i>0 · incomplete</span><span><i class="score-low"></i>1–2 · archive</span><span><i class="score-mid"></i>3 · plausible</span><span><i class="score-high"></i>4–5 · strong</span></div>
+      </section>
+
+      <section class="view" id="view-resolve">
+        <div class="section-heading"><div><h2>Data issues</h2><p id="issue-summary">0 records need attention</p></div><button class="secondary" id="resolve-validate">Revalidate</button></div>
+        <div class="issue-list" id="issue-list"></div>
+      </section>
+
+      <section class="view" id="view-drafts">
+        <div class="section-heading"><div><h2>Personalized drafts</h2><p id="draft-summary">0 reviewed</p></div><div><button class="secondary" id="draft-mock">Generate mock</button><button id="draft-live">Generate live</button></div></div>
+        <div class="draft-list" id="draft-list"></div>
+      </section>
+
+      <section class="view" id="view-send">
+        <div class="section-heading"><div><h2>Delivery queue</h2><p id="queue-summary">0 ready</p></div><button class="secondary" id="preview-send">Create .eml previews</button></div>
+        <div class="send-layout">
+          <div class="send-main">
+            <h3>Reviewed queue</h3><div class="queue-list" id="queue-list"></div>
+            <div class="live-send"><div><strong>Live SMTP</strong><span id="send-gate">Disabled</span></div><button class="danger" id="open-send-dialog">Send reviewed emails</button></div>
+          </div>
+          <aside class="materials-panel"><div class="minor-heading"><h3>Attachments</h3><label class="file-button inline">Add<input id="attachment-file" type="file" accept=".pdf,.docx,.txt,.md"></label></div><div id="material-list"></div></aside>
+        </div>
+        <h3 class="log-title">Activity</h3><div class="activity-log" id="activity-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="teacher-dialog">
+    <form method="dialog" class="dialog-form" id="teacher-form">
+      <div class="dialog-heading"><div><span class="eyebrow">TEACHER RECORD</span><h2>Edit details</h2></div><button class="icon-button" value="cancel" aria-label="Close" title="Close">×</button></div>
+      <input id="edit-teacher-id" type="hidden">
+      <div class="form-grid"><label>Name<input id="edit-name" required></label><label>Email<input id="edit-email" type="email"></label><label>Institution<input id="edit-institution"></label><label>Department<input id="edit-department"></label><label>Title<input id="edit-title"></label><label>Homepage<input id="edit-homepage" type="url"></label></div>
+      <label>Research summary<textarea id="edit-research"></textarea></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button type="button" id="save-teacher">Save record</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="draft-dialog">
+    <form method="dialog" class="dialog-form wide" id="draft-form">
+      <div class="dialog-heading"><div><span class="eyebrow">DRAFT REVIEW</span><h2 id="draft-teacher-name">Draft</h2></div><button class="icon-button" value="cancel" aria-label="Close" title="Close">×</button></div>
+      <input id="edit-draft-id" type="hidden"><label>Subject<input id="edit-subject" required></label><label>Message<textarea id="edit-body" class="draft-editor" required></textarea></label><label class="check-row"><input id="edit-reviewed" type="checkbox">Reviewed and approved</label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button type="button" id="save-draft">Save draft</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="send-dialog">
+    <form method="dialog" class="dialog-form compact">
+      <div class="dialog-heading"><div><span class="eyebrow warning">LIVE SMTP</span><h2>Confirm delivery</h2></div><button class="icon-button" value="cancel" aria-label="Close" title="Close">×</button></div>
+      <p class="dialog-copy" id="send-dialog-copy"></p><label>Confirmation phrase<input id="send-confirmation" autocomplete="off" placeholder="SEND REVIEWED EMAILS"></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button type="button" class="danger" id="confirm-send">Start queue</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

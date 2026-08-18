@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Runtime data is private and must never be committed.
+.autotc/
+private/
+uploads/
+*.eml
+*.pdf
+*.docx
